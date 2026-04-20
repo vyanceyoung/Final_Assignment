@@ -1,0 +1,361 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/*BODY*/
+body {
+  font-family: "Inter", Arial, sans-serif;
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/*NAVBAR*/
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+
+  padding: 14px 20px;
+
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(18px);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.nav-link {
+  padding: 10px 18px;
+  border-radius: 999px;
+
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+
+  color: rgba(255, 255, 255, 0.6);
+
+  transition: 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #fff;
+  background: linear-gradient(90deg, #a855f7, #3b82f6);
+  transform: translateY(-2px);
+}
+
+.nav-link.active {
+  color: #fff;
+  background: rgba(168, 85, 247, 0.2);
+  border: 1px solid rgba(168, 85, 247, 0.4);
+}
+
+/*GLOBAL WRAPPERS*/
+.home,
+.about-page,
+.contact-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.about-container,
+.content,
+.hero {
+  position: relative;
+  z-index: 2;
+}
+
+/*PARTICLES*/
+.particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particles span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  bottom: -10px;
+  animation: floatUp linear infinite;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh) scale(1);
+    opacity: 0;
+  }
+}
+
+/*HERO*/
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+}
+
+/*HERO NAME*/
+.hero-name {
+  font-size: clamp(3rem, 8vw, 5.0rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-align: center;
+
+  background: linear-gradient(
+    90deg,
+    #ffffff,
+    #a855f7,
+    #3b82f6,
+    #ffffff
+  );
+  background-size: 300% 300%;
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation:
+    gradientMove 6s ease infinite,
+    fadeInName 1.2s ease forwards;
+
+  opacity: 0;
+}
+
+/*fade-in*/
+@keyframes fadeInName {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* gradient animation */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/*HERO TEXT*/
+.hero-sub {
+  margin-top: 12px;
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.hero-desc {
+  margin-top: 18px;
+  max-width: 650px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/*CONTENT*/
+.content {
+  padding: 100px 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+/*CONTACT FORM*/
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  margin-top: 20px;
+
+  background: rgba(255, 255, 255, 0.04);
+  padding: 22px;
+
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(18px);
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px 14px;
+  border-radius: 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.6);
+
+  color: white;
+  outline: none;
+  font-size: 14px;
+}
+
+.contact-form textarea {
+  resize: none;
+  min-height: 130px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #a855f7;
+  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.15);
+}
+
+.contact-form button {
+  padding: 12px;
+  background: linear-gradient(90deg, #a855f7, #3b82f6);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.contact-form button:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+/*FOOTER*/
+.footer { 
+  text-align: center; 
+  margin-top: 80px; 
+  color: rgba(255, 255, 255, 0.4); 
+  font-size: 14px; }
+
+/*ABOUT PAGE*/
+.about-page {
+  min-height: 100vh;
+  padding: 110px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.about-container {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ABOUT HERO */
+.about-hero {
+  text-align: center;
+  padding: 50px 32px;
+
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(22px);
+}
+
+.about-hero h1 {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 900;
+}
+
+.about-hero p {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+/* ABOUT CARDS */
+.about-section {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 30px;
+
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  transition: 0.35s ease;
+
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.about-section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-section:hover {
+  transform: translateY(-6px);
+  border-color: rgba(168, 85, 247, 0.4);
+}
+
+.about-section h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.about-section p {
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.65);
+  max-width: 600px;
+}
+
+/*NOT FOUND*/
+.not-found {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.not-found h1 {
+  font-size: 80px;
+  font-weight: 900;
+}
+
+.not-found p {
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.6);
+}
