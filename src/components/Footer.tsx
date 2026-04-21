@@ -1,7 +1,7 @@
 export default function Footer() {
   return (
     <footer className="footer">
-      © FINALS_A1_PERSONAL WEBSITE INFRASTRUCTURE
+      © FINALS_YOUNG_2026
     </footer>
   );
 }
